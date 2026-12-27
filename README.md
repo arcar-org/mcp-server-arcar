@@ -1,24 +1,61 @@
 # ArCar MCP Server
 
-Servidor MCP oficial de [arcar.org](https://www.arcar.org): busca autos antiguos, motos y otros vehículos publicados en Argentina. Público, sin clave y de solo lectura.
+Servidor MCP oficial de [ArCar](https://www.arcar.org), el sitio argentino de avisos de autos antiguos y clásicos, motos y otros vehículos. Permite que un asistente de IA busque entre los avisos publicados. Es público, gratuito, sin clave y de solo lectura: no publica, modifica ni elimina avisos.
 
-- **Dirección:** `https://www.arcar.org/rapi/mcp` (Streamable HTTP)
-- **Registro oficial:** `io.github.arcar-org/arcar-mcp`
+[English](#english)
+
+```
+https://www.arcar.org/rapi/mcp
+```
+
+## Cómo conectarlo
+
+**Claude:** abrí [Conectores](https://claude.ai/customize/connectors), elegí *Add* → *Add custom connector* y pegá la dirección.
+
+**Claude Code:**
+
+```bash
+claude mcp add --transport http arcar https://www.arcar.org/rapi/mcp
+```
+
+**Otros clientes:** usá la misma dirección, con transporte Streamable HTTP y sin autenticación.
+
+## Qué le podés preguntar
+
+- "Buscá un Ford Falcon de hasta 12.000 dólares"
+- "¿Qué motos Honda hay publicadas?"
+- "¿A qué precios se ofrecen los Torino?"
+- "Mostrame los últimos autos clásicos publicados"
+
+Y seguir la conversación: "ordenalos por precio en dólares", "contame más del segundo" o "pasame el enlace para contactar al vendedor".
 
 ## Herramientas
 
 | Herramienta | Qué hace |
 |---|---|
-| `buscar_avisos` | Busca por texto, marca, modelo, tipo, moneda y precio. 10 avisos por página |
+| `buscar_avisos` | Busca por texto, marca, modelo, tipo y precio. Devuelve 10 avisos por página |
 | `ver_aviso` | Devuelve un aviso con su descripción completa, a partir de su id |
 
-Con el orden por relevancia aparecen primero los avisos destacados (promocionados), después agencias y socios. No se entregan datos de contacto: para hablar con el vendedor hay que abrir el aviso.
+Para filtrar u ordenar por precio hay que indicar la moneda (`USD` o `ARS`): no se hacen conversiones.
 
-## Versiones
+## Para tener en cuenta
 
-- 2.0.0: servidor nuevo dentro de arcar.org. Reemplaza la dirección y las herramientas anteriores.
-- 1.0.0 a 1.0.4: versión anterior, fuera de servicio.
+- **Datos:** precio, estado y disponibilidad los declara cada anunciante y cambian a diario. Conviene abrir el aviso antes de citarlos.
+- **Destacados:** son avisos promocionados y aparecen primero cuando se ordena por relevancia. También se puede ordenar por fecha o por precio.
+- **Contacto:** no hay campos con datos del vendedor. Para contactarlo hay que abrir el aviso.
+- **Repuestos:** no están incluidos.
+- **Límite:** 120 pedidos por minuto por dirección IP.
 
-## Licencia
+Este repositorio contiene la documentación y los datos del registro; el código del servidor no es público.
 
-MIT
+## Más información
+
+- Registro oficial de MCP: `io.github.arcar-org/arcar-mcp`
+- Versión actual: 2.0.0. Las versiones 1.x están fuera de servicio.
+- Licencia de este repositorio: MIT
+
+## English
+
+Official MCP server for [ArCar](https://www.arcar.org), an Argentine classifieds site for classic cars, motorcycles and other vehicles. It lets AI assistants search current listings by text, make, model, type and price, and read the full description of each one.
+
+Add `https://www.arcar.org/rapi/mcp` to your MCP client as a remote server (Streamable HTTP). It is free, read-only and needs no API key. Listings are in Spanish, with prices in USD or ARS. Rate limit: 120 requests per minute per IP address.
