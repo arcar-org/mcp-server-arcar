@@ -3,7 +3,7 @@
   "name": "io.github.arcar-org/arcar-mcp",
   "title": "ArCar",
   "description": "Autos antiguos, motos y otros vehículos publicados en arcar.org, Argentina",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "websiteUrl": "https://www.arcar.org",
   "remotes": [
     {

@@ -44,7 +44,7 @@ Para filtrar u ordenar por precio hay que indicar la moneda (`USD` o `ARS`): no 
 - **Datos:** precio, estado y disponibilidad los declara cada anunciante y cambian a diario. Conviene abrir el aviso antes de citarlos.
 - **Año y provincia:** cuando el anunciante no los carga, se deducen del texto del aviso. Si al filtrar quedan avisos afuera por no tener el dato, la respuesta dice cuántos.
 - **Avisos nuevos:** pueden tardar hasta 5 minutos en aparecer en la búsqueda.
-- **Destacados:** son avisos promocionados y aparecen primero cuando se ordena por relevancia. También se puede ordenar por fecha o por precio.
+- **Orden:** ningún aviso paga por su posición. Por defecto van primero los que coinciden en el título y después los más nuevos. También se puede ordenar por fecha o por precio.
 - **Contacto:** no hay campos con datos del vendedor. Para contactarlo hay que abrir el aviso.
 - **Repuestos:** no están incluidos.
 - **Límite:** 120 pedidos por minuto por dirección IP.
@@ -54,11 +54,11 @@ Este repositorio contiene la documentación y los datos del registro; el código
 ## Más información
 
 - Registro oficial de MCP: `io.github.arcar-org/arcar-mcp`
-- Versión actual: 2.1.0. Las versiones 1.x están fuera de servicio.
+- Versión actual: 2.2.0. Las versiones 1.x están fuera de servicio.
 - Licencia de este repositorio: MIT
 
 ## English
 
-Official MCP server for [ArCar](https://www.arcar.org), an Argentine classifieds site for classic cars, motorcycles and other vehicles. It lets AI assistants search current listings by text, make, model, type, province, year, price and listing age, and read the full description of each one.
+Official MCP server for [ArCar](https://www.arcar.org), an Argentine classifieds site for classic cars, motorcycles and other vehicles. It lets AI assistants search current listings by text, make, model, type, province, year, price and listing age, and read the full description of each one. No listing pays for its position in the results.
 
 Add `https://www.arcar.org/rapi/mcp` to your MCP client as a remote server (Streamable HTTP). It is free, read-only and needs no API key. Listings are in Spanish, with prices in USD or ARS. Rate limit: 120 requests per minute per IP address.
